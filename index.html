@@ -2,11 +2,12 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MATHMATH(一人用)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yomogi&text=7%E6%9E%9A%E3%81%AE%E3%82%AB%E3%83%BC%E3%83%89%E3%81%A7%E6%95%B0%E5%BC%8F%E3%82%92%E3%81%A4%E3%81%8F%E3%82%8B%E3%82%B2%E3%83%BC%E3%83%A0Make%20an%20equation%20with%207%20cards&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yomogi&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
+<meta name="theme-color" content="#35a777">
 <style>
 :root{
   --bg:#f6f4ef; --panel:#fff; --ink:#1d1d1f; --sub:#6b6b70; --line:#dcd8cf;
@@ -597,6 +598,142 @@ body[data-from="play"] #c-practice,body[data-from="play"] #c-start,body[data-fro
 .excl-btns .b{min-height:48px}
 .cpu-excl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
 .cpu-excl .b{padding:4px 12px;font-size:13px}
+
+/* ================= v7: フラット(2026-11-16) =================
+   単色の地に、濃い同系色の面と、押し込める厚みのあるボタン。グラデーション・光沢・影・質感は使わない。
+   カードは実物と同じ白地に黒の Yomogi。 */
+:root:root:root{
+  color-scheme:light;
+  --g:#35a777; --gd:#1b6b4a; --gdd:#114a33; --pale:#eef2e6; --pale-d:#c3ccb6; --ink-d:#16301f;
+  --bg:var(--g); --panel:var(--pale); --ink:#fff; --sub:#d8f0e3; --line:rgba(255,255,255,.4);
+  --card:#fff; --num:#161616; --op:#161616; --sp:#161616; --accent:var(--gold); --accent-ink:var(--ink-d);
+  --ok:#fff; --ng:#ffe0dc; --sel:#ffd84a; --gold:#ffd84a; --gold-d:#d9a400; --hl:#fff3b8;
+  --edge:var(--gd); --edge-d:var(--gdd);
+  --ui:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic UI",system-ui,sans-serif;
+  --cardfont:"Yomogi","M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;
+}
+:root:root:root body{background:var(--g);color:#fff;font-family:var(--ui);font-weight:500}
+body::before{content:none}
+button,input,select{font-family:inherit}
+
+/* 明るい面の中では、文字と線を濃い色に戻す */
+.panel,dialog,.sheet,.how-lead,.how-steps li,.how-terms div,.cg-item,.cpu-me,.now,.title-best{
+  --ink:var(--ink-d);--sub:#56675b;--line:var(--pale-d);--hl:var(--gd);--bg:#dfe6d6;--ok:#1b6b4a;--ng:#b3261e;
+  color:var(--ink-d);background:var(--pale);border:0;box-shadow:none}
+.panel,.cg-item,.cpu-me,.how-lead,.how-steps li,.how-terms div{border-radius:14px}
+dialog,dialog#records,dialog#restart-confirm,dialog#tut-done,dialog#term,#guide-menu,#excl-dlg{border-radius:16px;box-shadow:none}
+dialog::backdrop{background:rgba(10,45,30,.7)!important}
+.sheet{box-shadow:none;border-top:5px solid var(--gd)}
+
+/* 濃い面 */
+#board,#play,.hero,.intro-card,.how-ex,.cpu-board{
+  --ink:#fff;--sub:#cfe9da;--line:rgba(255,255,255,.3);--ok:#fff;--ng:#ffd0c9;
+  background:var(--gd);color:#fff;border:0;border-radius:14px;box-shadow:none}
+#board::before,#play::before,.hero::before{content:none}
+#play .ready{background:var(--gd);border-radius:14px}
+.ready-tip,.coach{background:rgba(255,255,255,.12);border:0}
+.coach.tut{background:rgba(255,216,74,.22)}
+
+/* 見出し・ロゴ */
+:root:root:root h1 b,.hero .logo b{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff;font-weight:800}
+.hero .logo,.hero-eq,.ready-round,#board .field .num{text-shadow:none}
+h1 small{border:0;background:var(--gd);color:#fff;border-radius:6px;padding:2px 8px}
+.hero{padding:30px 16px 24px}
+.hero .tag{font-family:var(--cardfont)}
+.howto-h h2{color:#fff}
+
+/* ボタン: 下に厚みがあり、押すと沈む */
+button.b,button.b.primary,.ov-share .b{min-height:48px;border:0;border-bottom:5px solid var(--gdd);border-radius:12px;background:var(--gd);color:#fff;
+  font-weight:700;box-shadow:none;filter:none;transition:transform .06s,border-bottom-width .06s,margin-top .06s}
+button.b:hover:not(:disabled){filter:none}
+button.b:active:not(:disabled){transform:translateY(3px);border-bottom-width:2px;margin-bottom:3px}
+button.b.primary{background:var(--gold);color:var(--ink-d);border-bottom-color:var(--gold-d)}
+button.b:disabled{opacity:.45}
+/* 濃い面の上のボタンは明るくする */
+#play .b,#board .b,.hero .b,.intro-card .b,.cpu-board .b,.ov .b{background:var(--pale);color:var(--ink-d);border-bottom-color:var(--pale-d)}
+#play .b.primary,.cpu-board .b.primary,.ov .b.primary{background:var(--gold);color:var(--ink-d);border-bottom-color:var(--gold-d)}
+button.b.ready{background:var(--gold);color:var(--ink-d);border-bottom-color:var(--gold-d);animation:beat7 .6s infinite alternate}
+@keyframes beat7{to{transform:scale(1.04)}}
+.btns .b.used{box-shadow:none;outline:3px solid var(--gold);outline-offset:-3px}
+.menu .b.suggest{box-shadow:none;outline:4px solid var(--gold);outline-offset:-4px}
+.cpu-lv .b.on{box-shadow:none;background:var(--gold);color:var(--ink-d);border-bottom-color:var(--gold-d)}
+.top .b,.top .tools .b,.settings .b,.cg-link{border-radius:10px;border-bottom-width:4px}
+.top .tools .b{min-height:44px}
+.qm{border-width:2px;font-family:inherit}
+.qm.wide{border-radius:8px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* カード: 白地に黒。下に紙の厚み */
+#play .card,.t-tile,.tile,.ov .tile,.river .tile,.dorabox .tile{
+  background:#fff;color:#161616;border:0;border-bottom:6px solid #c9cfc2;border-radius:8px;box-shadow:none;text-shadow:none;
+  font-family:var(--cardfont);font-weight:400}
+#play .card.op,#play .card.sp,.t-tile.op,.t-tile.sp,.tile.op,.tile.sp,.ov .tile.op,.ov .tile.sp,.river .tile.op,.river .tile.sp{color:#161616}
+#play .card{font-size:34px;transition:transform .12s}
+#play .card::after{content:none}
+#play .card:hover{transform:translateY(-4px);box-shadow:none}
+#play .card.sel{transform:translateY(-14px);border-bottom-color:var(--gold-d);background:#fff8d6;box-shadow:0 0 0 4px var(--gold)}
+#play .card.drag{box-shadow:0 0 0 4px #fff}
+#play .card.dora{box-shadow:none}
+#play .card .pt{color:#7b8475;font-family:var(--ui);font-weight:700}
+.card .new{background:var(--gold);color:var(--ink-d);font-family:var(--ui);font-weight:800;border-radius:6px}
+.river{background:rgba(0,0,0,.18);border-radius:10px}
+.river .tile{border-bottom-width:3px;border-radius:4px}
+.dorabox .tile{border-bottom-color:var(--gold-d);box-shadow:0 0 0 3px var(--gold)}
+.hero-tiles .t-tile,.intro-vis .t-tile,.cg-ex .t-tile,.bg-item .t-tile,.opp-hand .t-tile,.opp-river .t-tile{box-shadow:none}
+.cpu-row .t-tile.sel{box-shadow:0 0 0 4px var(--gold)}
+.intro-vis .t-tile i{font-family:var(--ui)}
+
+/* 場の数・山札・ターン */
+#board .field .num{font-weight:800;letter-spacing:0}
+.num.rolling{filter:none;color:#bfe3cf}
+.bar{background:rgba(0,0,0,.25);box-shadow:none;height:10px;border-radius:5px}
+.bar i{background:var(--gold)}
+.bar.low i{background:#ff7a6b}
+.deck i{background:#fff;border:0;border-bottom:3px solid #c9cfc2;box-shadow:none;border-radius:5px}
+.deck em{color:var(--ink-d);text-shadow:none;font-weight:800}
+.pips i{background:rgba(255,255,255,.35)}
+.pips i.done{background:#fff}
+.pips i.cur{box-shadow:none}
+#play .expr{text-shadow:none;font-weight:700}
+#play .expr .e-op,#play .expr .e-sp{color:var(--gold)}
+.live{color:#fff}.live.hit{color:var(--gold)}
+#play .msg,.goal{color:#fff}
+#play .msg.ok{color:var(--gold)} #play .msg.ng{color:#ffd0c9}
+.cap,.rule-cap,.deckbox .lbl,#board .lbl,#board .turn,.river .lbl,.deckn{color:#cfe9da}
+
+/* 完成の画面 */
+.ov{background:var(--gd)}
+.ov-title,.banner{color:var(--gold);text-shadow:0 4px 0 var(--gdd)}
+.ov-title.dim{color:#cfe9da;text-shadow:none}
+.ov-score{text-shadow:none}
+.ov-tier{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--gold);filter:none;text-shadow:0 4px 0 var(--gdd)}
+.yk{background:rgba(255,255,255,.12);border-left:0;border-radius:10px;backdrop-filter:none}
+.yk.none{color:#cfe9da}
+.rchip,.ov-review{background:rgba(255,255,255,.12);border:0}
+.rv-row{border-bottom-color:rgba(255,255,255,.2)}
+.toast{background:var(--ink-d);border-radius:10px}
+
+/* 説明の画面 */
+.how-bar{background:var(--g)}
+.how-steps li::before{background:var(--gd)}
+.intro-barwrap{background:rgba(255,255,255,.3)}
+#intro-bar{background:var(--gold)}
+.hl,.how-ex .hl{background:none;color:inherit;border-bottom:4px solid var(--gold)}
+.bchip{background:var(--gd);border-radius:6px}
+.cg-tag{border-radius:6px}
+.title-best{border-radius:8px}
+.title-foot{color:#d8f0e3}
+.opp{background:rgba(0,0,0,.18)}
+.cpu-panel{background:rgba(0,0,0,.2)}
+table.mul th{color:var(--sub)}
+.ov .tile,.ov .tile.op,.ov .tile.sp{color:#161616!important}
+.hero .logo b{text-shadow:none}
+.rec-head .b,.rec-foot .b{white-space:nowrap;flex:none}
+/* スマホの切り欠きとホームバーを避ける */
+body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.ov-in{padding-top:calc(28px + env(safe-area-inset-top,0px));padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+.sheet{padding-bottom:env(safe-area-inset-bottom,0px)}
+html{-webkit-text-size-adjust:100%} body{-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 </style>
 </head>
 <body>
@@ -2255,7 +2392,7 @@ function clearFx(){ fxRun++; const cv = $('fx'); cv.getContext('2d').clearRect(0
 function burst(count, power){
   const cv = $('fx'), cx = cv.getContext('2d');
   cv.width = innerWidth; cv.height = innerHeight;
-  const cols = ['#ffd84a','#ff4d8d','#58d6ff','#8dff6a','#ffffff'];
+  const cols = ['#ffd84a','#ffffff','#9fe0bf','#fff3b8'];
   const ps = Array.from({length:count}, () => ({
     x: cv.width/2, y: cv.height*0.45,
     vx: (Math.random()-0.5) * 14 * power, vy: -Math.random() * 14 * power - 4,
